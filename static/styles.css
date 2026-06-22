@@ -1,0 +1,99 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #2d6cdf;
+    padding: 12px;
+    color: white;
+    font-size: 20px;
+    z-index: 1000;
+}
+
+.navbar a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* Add padding to body so content doesn't hide under navbar */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f6fa;
+    margin: 0;
+    padding-top: 60px; /* IMPORTANT */
+}
+
+/* PAGE TITLE */
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* FORM DESIGN */
+form {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    box-shadow: 0px 0px 10px #c7c7c7;
+    border-radius: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #2d6cdf;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e4dab;
+}
+
+/* TABLE DESIGN */
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 0px 10px #c7c7c7;
+}
+
+table th, table td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+table th {
+    background-color: #2d6cdf;
+    color: white;
+}
+
+.action-btn {
+    padding: 5px 10px;
+    background: #2d6cdf;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.action-btn:hover {
+    background: #1e4dab;
+}

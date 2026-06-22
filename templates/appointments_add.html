@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/styles.css">
+
+    <title>Add Appointment</title>
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Add Appointment</h1>
+
+<a href="/appointments">Back to List</a><br><br>
+
+<form method="POST">
+
+    Patient:<br>
+    <select name="p_id" required>
+        {% for p in patients %}
+        <option value="{{ p.p_id }}">{{ p.pname }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    Doctor:<br>
+    <select name="d_id" required>
+        {% for d in doctors %}
+        <option value="{{ d.d_id }}">{{ d.dname }} ({{ d.specialization }})</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    Date:<br>
+    <input type="date" name="date" required>
+    <br><br>
+
+    Time:<br>
+    <input type="text" name="time" required placeholder="10:00 AM">
+    <br><br>
+
+    <button type="submit">Save Appointment</button>
+
+</form>
+
+</body>
+</html>

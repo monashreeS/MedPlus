@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Appointment</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+
+<h1>Edit Prescription</h1>
+
+<form method="POST">
+
+Patient:<br>
+<select name="p_id">
+    {% for p in patients %}
+    <option value="{{ p.p_id }}" {% if p.p_id == pres.p_id %}selected{% endif %}>
+        {{ p.pname }}
+    </option>
+    {% endfor %}
+</select><br><br>
+
+Doctor:<br>
+<select name="d_id">
+    {% for d in doctors %}
+    <option value="{{ d.d_id }}" {% if d.d_id == pres.d_id %}selected{% endif %}>
+        {{ d.dname }} ({{ d.specialization }})
+    </option>
+    {% endfor %}
+</select><br><br>
+
+Medicine:<br>
+<input type="text" name="medicine" value="{{ pres.medicine_name }}"><br><br>
+
+Tests:<br>
+<input type="text" name="tests" value="{{ pres.tests }}"><br><br>
+
+<button type="submit">Update</button>
+
+</form>
+</body>
+</html>

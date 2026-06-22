@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Patient</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Edit Patient</h1>
+
+<a href="/patients">Back to List</a><br><br>
+
+<form method="POST">
+
+    Name:<br>
+    <input type="text" name="pname" value="{{ patient.pname }}" required><br><br>
+
+    Age:<br>
+    <input type="number" name="age" value="{{ patient.age }}" required><br><br>
+
+    Gender:<br>
+    <input type="text" name="gender" value="{{ patient.gender }}" required><br><br>
+
+    Diagnosis:<br>
+    <input type="text" name="diagnosis" value="{{ patient.diagnosis }}" required><br><br>
+
+    Phone:<br>
+    <input type="text" name="phone" value="{{ patient.phone }}" required><br><br>
+
+    <button type="submit">Update</button>
+
+</form>
+
+</body>
+</html>

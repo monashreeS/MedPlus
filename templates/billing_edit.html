@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Bill</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Edit Billing Record</h1>
+
+<a href="/billing">Back to List</a><br><br>
+
+<form method="POST">
+
+    Total Amount:<br>
+    <input type="number" name="total_amount" value="{{ bill.total_amount }}" required><br><br>
+
+    Payment Status:<br>
+    <select name="payment_status" required>
+        <option value="Paid" {% if bill.payment_status == "Paid" %}selected{% endif %}>Paid</option>
+        <option value="Unpaid" {% if bill.payment_status == "Unpaid" %}selected{% endif %}>Unpaid</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Update</button>
+
+</form>
+
+</body>
+</html>

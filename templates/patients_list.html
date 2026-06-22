@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Patients List</h1>
+
+<a href="/dashboard">Back to Dashboard</a><br><br>
+<a href="/patients/add">Add New Patient</a><br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Diagnosis</th>
+        <th>Phone</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for p in patients %}
+    <tr>
+        <td>{{ p.p_id }}</td>
+        <td>{{ p.pname }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.gender }}</td>
+        <td>{{ p.diagnosis }}</td>
+        <td>{{ p.phone }}</td>
+        <td>
+            <a href="/patients/edit/{{ p.p_id }}">Edit</a> |
+            <a class="btn btn-danger" href="/patients/delete/{{ p.p_id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

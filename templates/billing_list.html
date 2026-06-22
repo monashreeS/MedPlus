@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Billing Records</h1>
+
+<a href="/dashboard">Back to Dashboard</a><br><br>
+<a href="/billing/add">Add New Bill</a><br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Bill ID</th>
+        <th>Patient</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for b in billing %}
+    <tr>
+        <td>{{ b.bill_id }}</td>
+        <td>{{ b.pname }}</td>
+        <td>{{ b.total_amount }}</td>
+        <td>{{ b.payment_status }}</td>
+        <td>
+            <a href="/billing/edit/{{ b.bill_id }}">Edit</a> |
+            <a  class="btn btn-danger" href="/billing/delete/{{ b.bill_id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

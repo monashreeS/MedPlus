@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Bill</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Add Billing Record</h1>
+
+<a href="/billing">Back to List</a><br><br>
+
+<form method="POST">
+
+    Patient:<br>
+    <select name="p_id" required>
+        {% for p in patients %}
+        <option value="{{ p.p_id }}">{{ p.pname }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    Total Amount:<br>
+    <input type="number" name="total_amount" required><br><br>
+
+    Payment Status:<br>
+    <select name="payment_status" required>
+        <option value="Paid">Paid</option>
+        <option value="Unpaid">Unpaid</option>
+    </select>
+    <br><br>
+
+    <button class = "btn btn-primary" type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

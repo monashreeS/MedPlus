@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/styles.css">
+
+    <title>Appointments</title>
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Appointments List</h1>
+
+<a href="/dashboard">Back to Dashboard</a><br><br>
+<a href="/appointments/add">Add New Appointment</a><br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.appointment_id }}</td>
+        <td>{{ a.pname }}</td>
+        <td>{{ a.dname }}</td>
+        <td>{{ a.appointment_date }}</td>
+        <td>{{ a.appointment_time }}</td>
+        <td>
+            
+            <a href="/appointments/edit/{{ a.appointment_id }}">Edit</a> |
+            <a class="btn btn-danger" href="/appointments/delete/{{ a.appointment_id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

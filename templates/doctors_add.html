@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Doctor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+
+<h1>Add Doctor</h1>
+
+<a href="/doctors">Back to List</a><br><br>
+
+<form method="POST">
+
+    Name:<br>
+    <input type="text" name="dname" required><br><br>
+
+    Specialization:<br>
+    <input type="text" name="specialization" required><br><br>
+
+    Phone:<br>
+    <input type="text" name="doc_phone" required><br><br>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

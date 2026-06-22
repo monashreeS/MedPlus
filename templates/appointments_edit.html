@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Appointment</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<h1>Edit Appointment</h1>
+
+<a href="/appointments">Back to List</a><br><br>
+
+<form method="POST">
+
+    Patient:<br>
+    <select name="p_id" required>
+        {% for p in patients %}
+        <option value="{{ p.p_id }}" {% if p.p_id == appointment.p_id %}selected{% endif %}>
+            {{ p.pname }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    Doctor:<br>
+    <select name="d_id" required>
+        {% for d in doctors %}
+        <option value="{{ d.d_id }}" {% if d.d_id == appointment.d_id %}selected{% endif %}>
+            {{ d.dname }} ({{ d.specialization }})
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    Date:<br>
+    <input type="date" name="date" value="{{ appointment.appointment_date }}" required><br><br>
+
+    Time:<br>
+    <input type="text" name="time" value="{{ appointment.appointment_time }}" required><br><br>
+
+    <button type="submit">Update Appointment</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+
+</head>
+<body>
+    <div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/prescriptions">Prescriptions</a>
+    <a href="/billing">Billing</a>
+    <a href="/logout" style="float:right;">Logout</a>
+</div>
+
+<div class="header-box">
+<h1>Hospital Management Dashboard</h1>
+
+<p>Total Patients: {{ total_patients }}</p>
+<p>Total Doctors: {{ total_doctors }}</p>
+<p>Today's Appointments: {{ todays }}</p>
+<p>Unpaid Bills: {{ unpaid }}</p>
+
+<br><br>
+
+<a href="/patients">Manage Patients</a><br><br>
+<a href="/doctors">Manage Doctors</a><br><br>
+<a href="/appointments">Appointments</a><br><br>
+<a href="/billing">Billing</a><br><br>
+<a href="/prescriptions">Prescriptions</a><br><br>
+
+<br>
+<a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
